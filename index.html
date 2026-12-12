@@ -219,6 +219,7 @@
     background:linear-gradient(135deg,var(--c1,#02569b),var(--c2,#13b9fd));
   }
   .proj h3{font-size:18.5px; font-weight:700}
+  .proj .ar-name{font-size:14px; font-weight:600; color:var(--muted); line-height:1.4; margin-top:1px; text-align:left; font-family:"Public Sans","Segoe UI",Tahoma,sans-serif}
   .proj .cat{font-size:12.5px; font-weight:600; color:var(--brand); letter-spacing:.02em}
   .proj p{margin:0; color:var(--muted); font-size:14.5px; flex:1}
   .platforms{display:flex; flex-wrap:wrap; gap:7px}
@@ -614,49 +615,49 @@
 (function(){
   "use strict";
   var PROJECTS = [
-    {name:"Waradly", cat:"Commerce", label:"B2B Sourcing · Commerce",
+    {name:"Waradly", ar:"وردلي", cat:"Commerce", label:"B2B Sourcing · Commerce",
      desc:"A leading B2B sourcing platform for cafes and restaurants, supplying premium plastic containers, straws, and merchandise at competitive prices — with a user-friendly interface and extensive catalog for seamless bulk ordering.",
      platforms:["Android","iOS"], android:"https://play.google.com/store/apps/details?id=com.waradly.shop&pcampaignid=web_share", ios:"https://apps.apple.com/eg/app/waradly/id6468254918", c1:"#0f766e", c2:"#14b8a6"},
-    {name:"Duvdu", cat:"Services", label:"Creative Marketplace",
+    {name:"Duvdu", ar:"دفدو", cat:"Services", label:"Creative Marketplace",
      desc:"A comprehensive online platform connecting clients with a diverse range of creative professionals. It covers a wide range of content-creation needs, including video production, advertising, voice-over services, wedding photography, videography and more. The platform streamlines finding and hiring freelancers through an organized environment focused on timely delivery and secure payment systems.",
      platforms:["Android","iOS"], android:"https://play.google.com/store/apps/details?id=com.duvdu.duvdu_app", ios:"https://apps.apple.com/app/duvdu/id6743176883", c1:"#6d28d9", c2:"#a855f7"},
-    {name:"Buying Rewards", cat:"Commerce", label:"Rewards Platform",
+    {name:"Buying Rewards", ar:"مكافآت الشراء", cat:"Commerce", label:"Rewards Platform",
      desc:"A smart, real-time rewards platform for the American market connecting shoppers and suppliers, with automated reward tracking, transparent transaction history, and smart notifications.",
      platforms:["Android","iOS"], android:"https://play.google.com/store/apps/details?id=com.jolife.buying.rewards", ios:"https://apps.apple.com/us/app/buying-rewards/id6759689408", c1:"#b45309", c2:"#f59e0b"},
-    {name:"Sooq Dadsters", cat:"Commerce", label:"E-commerce & Classifieds",
+    {name:"Sooq Dadsters", ar:"سوق دادسترز", cat:"Commerce", label:"E-commerce & Classifieds",
      desc:"A comprehensive e-commerce and classifieds platform to securely buy, sell, and discover products across multiple categories — with ad filtering, direct communication, custom user storefronts, and a secure rating system.",
      platforms:["Android","iOS"], android:"https://play.google.com/store/apps/details?id=com.generation.sooqdadster", ios:"https://apps.apple.com/jo/app/%D8%B3%D9%88%D9%82-%D8%AF%D8%A7%D8%AF%D8%B3%D8%AA%D8%B1%D8%B2/id6467607050", c1:"#be123c", c2:"#fb7185"},
-    {name:"Asif", cat:"Travel", label:"Travel Companion",
+    {name:"Asif", ar:"آصف", cat:"Travel", label:"Travel Companion",
      desc:"A travel companion mobile application that helps users discover destinations, build itineraries, and manage travel bookings seamlessly.",
      platforms:["Android","iOS"], android:"https://play.google.com/store/apps/details?id=com.Jolife.Asif.App.asif_app", ios:"https://apps.apple.com/us/app/asif/id6757521929", c1:"#0369a1", c2:"#38bdf8"},
-    {name:"Amri", cat:"Services", label:"Beauty Booking",
+    {name:"Amri", ar:"آمري", cat:"Services", label:"Beauty Booking",
      desc:"A global platform linking users with personal care providers for booking beauty services and buying certified products — streamlining scheduling, service management, and business growth.",
      platforms:["Android","iOS"], android:"https://play.google.com/store/apps/details?id=com.amri.app.amri", ios:"https://apps.apple.com/us/app/%D8%A2%D9%85%D8%B1%D9%8A/id6770929497", c1:"#c026d3", c2:"#f0abfc"},
-    {name:"Absher Park", cat:"Services", label:"Valet Parking",
+    {name:"Absher Park", ar:"أبشر بارك", cat:"Services", label:"Valet Parking",
      desc:"An innovative valet parking app that organizes parking and car recovery operations in safe and secure activities.",
      platforms:["Android","iOS"], android:"https://play.google.com/store/apps/details?id=com.absher.park", ios:"https://apps.apple.com/app/absher-park/id6745216539", c1:"#1d4ed8", c2:"#60a5fa"},
-    {name:"Alkadri", cat:"Services", label:"Agriculture",
+    {name:"Alkadri", ar:"القادري", cat:"Services", label:"Agriculture",
      desc:"Al-Qadri Nurseries — a leading global brand producing climate-resilient seedlings to lower farming costs and boost international agricultural sustainability.",
      platforms:["Android"], android:"https://play.google.com/store/apps/details?id=com.Jolife.alkadri.app", c1:"#15803d", c2:"#4ade80"},
-    {name:"Smart Taqwa", cat:"Education", label:"Education",
+    {name:"Smart Taqwa", ar:"تقوى الذكية", cat:"Education", label:"Education",
      desc:"Organizes all student study materials in one place — subjects, books, worksheets, and attendance — with a simple, clean interface that makes learning easier, faster, and more organized.",
      platforms:["Android"], android:"https://play.google.com/store/apps/details?id=com.Taqwa.Taqwa.App.taqwa", c1:"#0e7490", c2:"#22d3ee"},
-    {name:"Rawan Cake", cat:"Food", label:"Food & Rewards",
+    {name:"Rawan Cake", ar:"روان كيك", cat:"Food", label:"Food & Rewards",
      desc:"Connects you to exclusive rewards, mouthwatering cakes, and seamless shopping anytime.",
      platforms:["Android","iOS"], android:"https://play.google.com/store/apps/details?id=com.R_Cake.r_cake", ios:"https://apps.apple.com/app/rawan-cake/id6740855058", c1:"#db2777", c2:"#f9a8d4"},
-    {name:"Mojdwal", cat:"Work", label:"HR & Workforce",
+    {name:"Mojdwal", ar:"مجدول", cat:"Work", label:"HR & Workforce",
      desc:"A quick HR app for check-ins, leaves, and payslips — including overtime, shift swaps, and remote work.",
      platforms:["Android","iOS"], android:"https://play.google.com/store/apps/details?id=com.jolife.hr_system", ios:"https://apps.apple.com/us/app/%D9%85%D8%AC%D8%AF%D9%88%D9%84/id6780430933", c1:"#334155", c2:"#64748b"},
-    {name:"The Cake Shop", cat:"Food", label:"Food & Loyalty",
+    {name:"The Cake Shop", ar:"ذا كيك شوب", cat:"Food", label:"Food & Loyalty",
      desc:"Enhances the shopping experience with loyalty rewards, exclusive offers, and easy access to delicious products.",
      platforms:["Android","iOS"], android:"https://play.google.com/store/apps/details?id=com.mozaic.www.cakeshop", ios:"https://apps.apple.com/app/the-cake-shop/id1130925321", c1:"#9a3412", c2:"#fb923c"},
-    {name:"Ask me", cat:"Work", label:"Q&A Community",
+    {name:"Ask me", ar:"اسألني", cat:"Work", label:"Q&A Community",
      desc:"An interactive application specialized in asking questions and receiving answers and solutions from personal experiences.",
      platforms:["Android","iOS"], android:"https://play.google.com/store/apps/details?id=com.asus_alhlwl.esalny", ios:"https://apps.apple.com/eg/app/%D8%A7%D8%B3%D8%A7%D9%84%D9%86%D9%8A/id6503243133", c1:"#4338ca", c2:"#818cf8"},
-    {name:"Salek", cat:"Travel", label:"Student Transport",
+    {name:"Salek", ar:"سالك", cat:"Travel", label:"Student Transport",
      desc:"An online platform trusted by thousands of people that provides affordable trips for students to universities — daily trips with more than one payment option.",
      platforms:["Android"], android:"https://play.google.com/store/apps/details?id=com.salek.studentapp", c1:"#065f46", c2:"#34d399"},
-    {name:"American Board", cat:"Education", label:"Online Courses",
+    {name:"American Board", ar:"الأمريكان بورد", cat:"Education", label:"Online Courses",
      desc:"Allows access to the center’s paid courses by logging in with the email and password provided by the center.",
      platforms:["Android"], android:"https://play.google.com/store/apps/details?id=com.american_board", c1:"#7c2d12", c2:"#ea580c"}
   ];
@@ -687,7 +688,7 @@
     var q = searchEl.value.trim().toLowerCase();
     var shown = PROJECTS.filter(function(p){
       var inCat = activeCat === "All" || p.cat === activeCat;
-      var hay = (p.name + " " + p.label + " " + p.desc + " " + p.platforms.join(" ")).toLowerCase();
+      var hay = (p.name + " " + (p.ar || "") + " " + p.label + " " + p.desc + " " + p.platforms.join(" ")).toLowerCase();
       return inCat && (!q || hay.indexOf(q) !== -1);
     });
     grid.innerHTML = shown.map(function(p){
@@ -703,7 +704,7 @@
       return '<article class="proj">' +
         '<div class="proj-top">' +
           '<span class="mono-mark" style="--c1:' + p.c1 + ';--c2:' + p.c2 + '" aria-hidden="true">' + esc(initials(p.name)) + '</span>' +
-          '<div><h3>' + esc(p.name) + '</h3><div class="cat">' + esc(p.label) + '</div></div>' +
+          '<div><h3>' + esc(p.name) + '</h3>' + (p.ar ? '<div class="ar-name" lang="ar" dir="rtl">' + esc(p.ar) + '</div>' : '') + '<div class="cat">' + esc(p.label) + '</div></div>' +
         '</div>' +
         '<p>' + esc(p.desc) + '</p>' +
         '<div class="platforms">' + plats + '</div>' +
