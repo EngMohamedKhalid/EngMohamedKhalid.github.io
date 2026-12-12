@@ -3,15 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="Mohamed Khalid — Flutter Developer in Cairo, Egypt. High-performance Android and iOS applications with Dart, Clean Architecture, RESTful APIs and Cubit/Bloc.">
 <link rel="icon" href="data:,">
 <title>Mohamed Khalid — Flutter Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){try{
+  var t=localStorage.getItem("mk-theme"), l=localStorage.getItem("mk-lang");
+  document.documentElement.dataset.theme = t==="dark" ? "dark" : "light";
+  document.documentElement.dataset.lang = l==="ar" ? "ar" : "en";
+  if(l==="ar"){ document.documentElement.lang="ar"; document.documentElement.dir="rtl"; }
+}catch(e){ document.documentElement.dataset.theme="light"; document.documentElement.dataset.lang="en"; }})();
+</script>
 <style>
   :root{
+    color-scheme:light;
     --bg:#f4f7fb; --surface:#ffffff; --surface2:#eef3f9;
     --ink:#0c1626; --muted:#52657c; --line:#dbe5f0;
     --brand:#02569b; --brand2:#13b9fd; --brand-soft:#e3f2fd;
@@ -20,13 +29,12 @@
     --shadow:0 18px 45px rgba(8,32,64,.10);
     --radius:20px;
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#070f1d; --surface:#0d1a2e; --surface2:#12233d;
-      --ink:#edf4fc; --muted:#a7b9cf; --line:#1e3454;
-      --brand:#4fc3f7; --brand2:#13b9fd; --brand-soft:#102f4d;
-      --shadow:0 18px 45px rgba(0,0,0,.35);
-    }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#070f1d; --surface:#0d1a2e; --surface2:#12233d;
+    --ink:#edf4fc; --muted:#a7b9cf; --line:#1e3454;
+    --brand:#4fc3f7; --brand2:#13b9fd; --brand-soft:#102f4d;
+    --shadow:0 18px 45px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -132,7 +140,7 @@
   }
   .portrait figcaption b{font-family:"Sora",sans-serif; font-size:15.5px; display:block; line-height:1.25}
   .portrait figcaption span{font-size:12.5px; color:#b9cfe4; display:block; line-height:1.35}
-  .portrait figcaption .p-stat{text-align:right; flex:none}
+  .portrait figcaption .p-stat{text-align:end; flex:none}
   .portrait figcaption .p-stat b{font-size:21px; color:#7dd3fc}
   @media(max-width:860px){ .portrait{max-width:min(320px,84vw)} }
 
@@ -170,16 +178,16 @@
   .about-types .tags li{background:var(--brand-soft); border-color:color-mix(in srgb, var(--brand) 22%, var(--line)); color:var(--brand)}
 
   /* Timeline */
-  .timeline{position:relative; margin-left:8px; padding-left:34px}
-  .timeline::before{content:""; position:absolute; left:7px; top:10px; bottom:10px; width:2px; background:linear-gradient(180deg,var(--brand2),var(--line))}
+  .timeline{position:relative; margin-inline-start:8px; padding-inline-start:34px}
+  .timeline::before{content:""; position:absolute; inset-inline-start:7px; top:10px; bottom:10px; width:2px; background:linear-gradient(180deg,var(--brand2),var(--line))}
   .job{position:relative; padding:0 0 30px}
   .job:last-child{padding-bottom:4px}
-  .job::before{content:""; position:absolute; left:-34px; top:7px; width:16px; height:16px; border-radius:50%;
+  .job::before{content:""; position:absolute; inset-inline-start:-34px; top:7px; width:16px; height:16px; border-radius:50%;
     background:var(--surface); border:4px solid var(--brand); box-sizing:border-box}
   .job-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px}
   .job-top{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 18px}
   .job h3{font-size:19px; font-weight:700}
-  .job .when{font-family:"JetBrains Mono",monospace; font-size:12.5px; font-weight:600; color:var(--brand);
+  .job .when{font-family:"JetBrains Mono","Cairo",monospace; font-size:12.5px; font-weight:600; color:var(--brand);
     background:var(--brand-soft); padding:5px 11px; border-radius:999px; white-space:nowrap}
   .job .where{color:var(--muted); font-size:14.5px; margin-top:5px}
   .job .where b{color:var(--ink); font-weight:600}
@@ -187,9 +195,9 @@
   /* Projects */
   .proj-tools{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:16px}
   .search{position:relative; flex:1 1 260px; max-width:420px}
-  .search svg{position:absolute; left:15px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--muted); pointer-events:none}
+  .search svg{position:absolute; inset-inline-start:15px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--muted); pointer-events:none}
   .search input{
-    width:100%; min-height:50px; padding:12px 16px 12px 44px; border-radius:14px;
+    width:100%; min-height:50px; padding:12px 16px; padding-inline-start:44px; border-radius:14px;
     border:1px solid var(--line); background:var(--surface); color:var(--ink); font:inherit; font-size:15px;
   }
   .search input::placeholder{color:var(--muted)}
@@ -219,7 +227,7 @@
     background:linear-gradient(135deg,var(--c1,#02569b),var(--c2,#13b9fd));
   }
   .proj h3{font-size:18.5px; font-weight:700}
-  .proj .ar-name{font-size:14px; font-weight:600; color:var(--muted); line-height:1.4; margin-top:1px; text-align:left; font-family:"Public Sans","Segoe UI",Tahoma,sans-serif}
+  .proj .ar-name{font-size:14px; font-weight:600; color:var(--muted); line-height:1.4; margin-top:1px; text-align:start; font-family:"Cairo","Public Sans","Segoe UI",Tahoma,sans-serif}
   .proj .cat{font-size:12.5px; font-weight:600; color:var(--brand); letter-spacing:.02em}
   .proj p{margin:0; color:var(--muted); font-size:14.5px; flex:1}
   .platforms{display:flex; flex-wrap:wrap; gap:7px}
@@ -234,7 +242,7 @@
   .platforms svg{width:13px;height:13px;flex:none}
   .job h3 a{text-decoration:none}
   .job h3 a:hover{color:var(--brand); text-decoration:underline; text-underline-offset:3px}
-  .job h3 a svg{width:14px;height:14px;margin-left:5px;vertical-align:-1px;color:var(--muted)}
+  .job h3 a svg{width:14px;height:14px;margin-inline-start:5px;vertical-align:-1px;color:var(--muted)}
   .job h3 a:hover svg{color:var(--brand)}
   .empty{
     display:none; text-align:center; padding:48px 24px; background:var(--surface);
@@ -296,6 +304,39 @@
   .foot-in a{color:var(--muted); font-weight:600; text-decoration:none; padding:8px 4px; min-height:36px; display:inline-flex; align-items:center}
   .foot-in a:hover{color:var(--brand)}
   .foot-links{display:flex; flex-wrap:wrap; gap:4px 16px}
+  /* Language / theme toggles */
+  body{transition:background .2s ease, color .2s ease}
+  .toggles{display:flex; gap:8px; align-items:center; flex:none}
+  .toggle-btn{
+    min-height:44px; min-width:44px; padding:9px 15px; border-radius:999px;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink);
+    font-weight:700; font-size:14px; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    transition:border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .toggle-btn:hover{border-color:var(--brand); color:var(--brand)}
+  .toggle-btn svg{width:18px;height:18px;flex:none}
+  .toggle-btn .icon-sun{display:none}
+  html[data-theme="dark"] .toggle-btn .icon-sun{display:block}
+  html[data-theme="dark"] .toggle-btn .icon-moon{display:none}
+  @media(max-width:640px){
+    .brand-name{display:none}
+    nav.links a.cta{padding-inline:14px}
+    .toggle-btn{padding-inline:12px}
+  }
+  /* Dark-mode contrast on brand-filled controls (brand is a light sky blue there) */
+  html[data-theme="dark"] nav.links a.cta,
+  html[data-theme="dark"] .filter[aria-pressed="true"],
+  html[data-theme="dark"] .empty button{color:#04263b}
+  /* Arabic / RTL */
+  html[lang="ar"] body{font-family:"Cairo","Public Sans",system-ui,sans-serif}
+  html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3,
+  html[lang="ar"] .brand, html[lang="ar"] .role, html[lang="ar"] .stat b,
+  html[lang="ar"] .portrait figcaption b, html[lang="ar"] .empty b{font-family:"Cairo","Sora",sans-serif; letter-spacing:0}
+  html[lang="ar"] .kicker{font-family:"Cairo",sans-serif; letter-spacing:0; text-transform:none; font-size:14px}
+  html[lang="ar"] .hero h1{line-height:1.25}
+  html[lang="ar"] .sec-head h2, html[lang="ar"] .contact h2{line-height:1.35}
+  html[lang="ar"] .proj .cat{letter-spacing:0}
+  a[href^="tel:"], .copy-email span{direction:ltr; unicode-bidi:embed}
 </style>
 </head>
 <body>
@@ -304,7 +345,7 @@
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="Mohamed Khalid — home">
       <span class="brand-mark" aria-hidden="true">MK</span>
-      <span>Mohamed Khalid<small>Flutter Developer</small></span>
+      <span class="brand-name">Mohamed Khalid<small>Flutter Developer</small></span>
     </a>
     <nav class="links" aria-label="Sections">
       <a href="#about">About</a>
@@ -313,6 +354,13 @@
       <a href="#skills">Skills</a>
       <a class="cta" href="#contact">Contact</a>
     </nav>
+    <div class="toggles">
+      <button class="toggle-btn" type="button" id="langToggle" aria-label="التبديل إلى العربية">عربي</button>
+      <button class="toggle-btn" type="button" id="themeToggle" aria-label="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -379,9 +427,9 @@
     </div>
     <div class="about-grid">
       <div class="card">
-        <p>I am a <strong>Software Engineer in mobile development using Flutter</strong>, skilled in building high-performance Android and iOS applications. My core expertise covers <strong>Dart, Clean Architecture, RESTful API integration, state management with Cubit/Bloc</strong>, and creating visually appealing UIs.</p>
-        <p>I am passionate about writing <strong>scalable, maintainable code</strong> and staying updated on the latest mobile development trends. I am seeking opportunities to contribute to innovative projects and collaborate with expert teams.</p>
-        <p>My work spans commerce and classifieds, B2B sourcing, creative-services marketplaces, booking, beauty and personal care, education and online courses, HR, travel, rewards and loyalty, valet parking, agriculture, food retail, Q&amp;A community and student transport products — from pixel-perfect responsive interfaces and custom animations to Firebase integration, CI/CD pipelines and store release management.</p>
+        <p data-i18n="about1">I am a <strong>Software Engineer in mobile development using Flutter</strong>, skilled in building high-performance Android and iOS applications. My core expertise covers <strong>Dart, Clean Architecture, RESTful API integration, state management with Cubit/Bloc</strong>, and creating visually appealing UIs.</p>
+        <p data-i18n="about2">I am passionate about writing <strong>scalable, maintainable code</strong> and staying updated on the latest mobile development trends. I am seeking opportunities to contribute to innovative projects and collaborate with expert teams.</p>
+        <p data-i18n="about3">My work spans commerce and classifieds, B2B sourcing, creative-services marketplaces, booking, beauty and personal care, education and online courses, HR, travel, rewards and loyalty, valet parking, agriculture, food retail, Q&amp;A community and student transport products — from pixel-perfect responsive interfaces and custom animations to Firebase integration, CI/CD pipelines and store release management.</p>
         <div class="about-types">
           <h3>App types I’ve shipped</h3>
           <ul class="tags">
@@ -621,7 +669,7 @@
     {name:"Duvdu", ar:"دفدو", cat:"Services", label:"Creative Marketplace",
      desc:"A comprehensive online platform connecting clients with a diverse range of creative professionals. It covers a wide range of content-creation needs, including video production, advertising, voice-over services, wedding photography, videography and more. The platform streamlines finding and hiring freelancers through an organized environment focused on timely delivery and secure payment systems.",
      platforms:["Android","iOS"], android:"https://play.google.com/store/apps/details?id=com.duvdu.duvdu_app", ios:"https://apps.apple.com/app/duvdu/id6743176883", c1:"#6d28d9", c2:"#a855f7"},
-    {name:"Buying Rewards", ar:"مكافآت الشراء", cat:"Commerce", label:"Rewards Platform",
+    {name:"Buying Rewards", ar:"باينج ريوردز", cat:"Commerce", label:"Rewards Platform",
      desc:"A smart, real-time rewards platform for the American market connecting shoppers and suppliers, with automated reward tracking, transparent transaction history, and smart notifications.",
      platforms:["Android","iOS"], android:"https://play.google.com/store/apps/details?id=com.jolife.buying.rewards", ios:"https://apps.apple.com/us/app/buying-rewards/id6759689408", c1:"#b45309", c2:"#f59e0b"},
     {name:"Sooq Dadsters", ar:"سوق دادسترز", cat:"Commerce", label:"E-commerce & Classifieds",
@@ -639,7 +687,7 @@
     {name:"Alkadri", ar:"القادري", cat:"Services", label:"Agriculture",
      desc:"Al-Qadri Nurseries — a leading global brand producing climate-resilient seedlings to lower farming costs and boost international agricultural sustainability.",
      platforms:["Android"], android:"https://play.google.com/store/apps/details?id=com.Jolife.alkadri.app", c1:"#15803d", c2:"#4ade80"},
-    {name:"Smart Taqwa", ar:"تقوى الذكية", cat:"Education", label:"Education",
+    {name:"Smart Taqwa", ar:"سمارت تقوى", cat:"Education", label:"Education",
      desc:"Organizes all student study materials in one place — subjects, books, worksheets, and attendance — with a simple, clean interface that makes learning easier, faster, and more organized.",
      platforms:["Android"], android:"https://play.google.com/store/apps/details?id=com.Taqwa.Taqwa.App.taqwa", c1:"#0e7490", c2:"#22d3ee"},
     {name:"Rawan Cake", ar:"روان كيك", cat:"Food", label:"Food & Rewards",
@@ -651,13 +699,13 @@
     {name:"The Cake Shop", ar:"ذا كيك شوب", cat:"Food", label:"Food & Loyalty",
      desc:"Enhances the shopping experience with loyalty rewards, exclusive offers, and easy access to delicious products.",
      platforms:["Android","iOS"], android:"https://play.google.com/store/apps/details?id=com.mozaic.www.cakeshop", ios:"https://apps.apple.com/app/the-cake-shop/id1130925321", c1:"#9a3412", c2:"#fb923c"},
-    {name:"Ask me", ar:"اسألني", cat:"Work", label:"Q&A Community",
+    {name:"Ask me", ar:"آسك مي", cat:"Work", label:"Q&A Community",
      desc:"An interactive application specialized in asking questions and receiving answers and solutions from personal experiences.",
      platforms:["Android","iOS"], android:"https://play.google.com/store/apps/details?id=com.asus_alhlwl.esalny", ios:"https://apps.apple.com/eg/app/%D8%A7%D8%B3%D8%A7%D9%84%D9%86%D9%8A/id6503243133", c1:"#4338ca", c2:"#818cf8"},
     {name:"Salek", ar:"سالك", cat:"Travel", label:"Student Transport",
      desc:"An online platform trusted by thousands of people that provides affordable trips for students to universities — daily trips with more than one payment option.",
      platforms:["Android"], android:"https://play.google.com/store/apps/details?id=com.salek.studentapp", c1:"#065f46", c2:"#34d399"},
-    {name:"American Board", ar:"الأمريكان بورد", cat:"Education", label:"Online Courses",
+    {name:"American Board", ar:"أمريكان بورد", cat:"Education", label:"Online Courses",
      desc:"Allows access to the center’s paid courses by logging in with the email and password provided by the center.",
      platforms:["Android"], android:"https://play.google.com/store/apps/details?id=com.american_board", c1:"#7c2d12", c2:"#ea580c"}
   ];
@@ -665,6 +713,224 @@
   var CATS = ["All","Commerce","Services","Education","Food","Travel","Work"];
   var CAT_LABEL = {All:"All projects", Commerce:"Commerce", Services:"Services & Booking",
                    Education:"Education", Food:"Food & Rewards", Travel:"Travel & Transport", Work:"Work & Community"};
+
+
+  /* ---------- Language (EN/AR) + theme (light/dark) ---------- */
+  var lang = document.documentElement.dataset.lang === "ar" ? "ar" : "en";
+  var theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+
+  var CAT_LABEL_AR = {All:"كل المشاريع", Commerce:"التجارة", Services:"الخدمات والحجوزات",
+                      Education:"التعليم", Food:"الأطعمة والمكافآت", Travel:"السفر والنقل", Work:"العمل والمجتمع"};
+
+  var AR_PROJECTS = {
+    "Waradly":{label:"توريد B2B · تجارة", desc:"منصة رائدة لتوريد منتجات B2B للمقاهي والمطاعم، توفر عبوات بلاستيكية فاخرة وشفاطات ومنتجات متنوعة بأسعار تنافسية، مع واجهة سهلة الاستخدام وكتالوج واسع لطلبات الجملة بسلاسة."},
+    "Duvdu":{label:"منصة للخدمات الإبداعية", desc:"منصة شاملة عبر الإنترنت مصممة لربط العملاء بمجموعة متنوعة من المحترفين المبدعين. تلبي مجموعة واسعة من احتياجات إنشاء المحتوى، بما في ذلك إنتاج الفيديو والإعلان وخدمات التعليق الصوتي وتصوير حفلات الزفاف وتصوير الفيديو والمزيد. تهدف المنصة إلى تبسيط عملية البحث عن العاملين المستقلين وتوظيفهم من خلال توفير بيئة منظمة تركز على التسليم في الوقت المناسب وأنظمة الدفع الآمنة."},
+    "Buying Rewards":{label:"منصة مكافآت", desc:"منصة مكافآت ذكية تعمل في الوقت الفعلي للسوق الأمريكي، تربط المتسوقين بالمورّدين، مع تتبع تلقائي للمكافآت وسجل معاملات شفاف وإشعارات ذكية."},
+    "Sooq Dadsters":{label:"تجارة إلكترونية وإعلانات مبوبة", desc:"منصة شاملة للتجارة الإلكترونية والإعلانات المبوبة لشراء المنتجات وبيعها واكتشافها بأمان عبر فئات متعددة، مع تصفية الإعلانات والتواصل المباشر ومتاجر مخصصة للمستخدمين ونظام تقييم آمن."},
+    "Asif":{label:"رفيق السفر", desc:"تطبيق رفيق للسفر يساعد المستخدمين على اكتشاف الوجهات وبناء خطط الرحلات وإدارة حجوزات السفر بسلاسة."},
+    "Amri":{label:"حجز خدمات التجميل", desc:"منصة عالمية تربط المستخدمين بمقدمي خدمات العناية الشخصية لحجز خدمات التجميل وشراء منتجات معتمدة، مع تبسيط الجدولة وإدارة الخدمات ونمو الأعمال."},
+    "Absher Park":{label:"خدمة صف السيارات", desc:"تطبيق مبتكر لخدمة صف السيارات (Valet Parking) ينظم عمليات إيقاف السيارات واستعادتها في أنشطة آمنة ومؤمّنة."},
+    "Alkadri":{label:"زراعة", desc:"مشاتل القادري — علامة عالمية رائدة تنتج شتلات مقاومة لتغيرات المناخ لخفض تكاليف الزراعة وتعزيز الاستدامة الزراعية دوليًا."},
+    "Smart Taqwa":{label:"تعليم", desc:"ينظم جميع المواد الدراسية للطالب في مكان واحد — المواد والكتب وأوراق العمل والحضور — بواجهة بسيطة ونظيفة تجعل التعلم أسهل وأسرع وأكثر تنظيمًا."},
+    "Rawan Cake":{label:"أطعمة ومكافآت", desc:"يربطك بمكافآت حصرية وكيك شهي وتسوق سلس في أي وقت."},
+    "Mojdwal":{label:"موارد بشرية وقوى عاملة", desc:"تطبيق سريع للموارد البشرية للحضور والإجازات وكشوف الرواتب، بما يشمل العمل الإضافي وتبديل الورديات والعمل عن بُعد."},
+    "The Cake Shop":{label:"أطعمة وولاء", desc:"يعزز تجربة التسوق بمكافآت الولاء والعروض الحصرية وسهولة الوصول إلى منتجات لذيذة."},
+    "Ask me":{label:"مجتمع أسئلة وأجوبة", desc:"تطبيق تفاعلي متخصص في طرح الأسئلة وتلقي الإجابات والحلول من التجارب الشخصية."},
+    "Salek":{label:"نقل الطلاب", desc:"منصة إلكترونية يثق بها آلاف الأشخاص، توفر رحلات بأسعار مناسبة للطلاب إلى الجامعات، مع رحلات يومية وأكثر من خيار للدفع."},
+    "American Board":{label:"دورات عبر الإنترنت", desc:"يتيح الوصول إلى دورات المركز المدفوعة عن طريق تسجيل الدخول بالبريد الإلكتروني وكلمة المرور المقدمة من المركز."}
+  };
+
+  var HTML_AR = {
+    about1:'أنا <strong>مهندس برمجيات في تطوير تطبيقات الموبايل باستخدام Flutter</strong>، متخصص في بناء تطبيقات Android و iOS عالية الأداء. تشمل خبرتي الأساسية <strong>Dart وClean Architecture وتكامل RESTful APIs وإدارة الحالة بـ Cubit/Bloc</strong>، وإنشاء واجهات مستخدم جذابة بصريًا.',
+    about2:'شغوف بكتابة <strong>كود قابل للتوسع وسهل الصيانة</strong> ومواكبة أحدث اتجاهات تطوير تطبيقات الموبايل. أبحث عن فرص للمساهمة في مشاريع مبتكرة والتعاون مع فرق خبيرة.',
+    about3:'تشمل أعمالي منتجات التجارة والإعلانات المبوبة، وتوريد B2B، ومنصات الخدمات الإبداعية، والحجوزات، والتجميل والعناية الشخصية، والتعليم والدورات عبر الإنترنت، والموارد البشرية، والسفر، والمكافآت والولاء، وخدمة صف السيارات، والزراعة، وبيع الأطعمة، ومجتمعات الأسئلة والأجوبة، ونقل الطلاب — من الواجهات المتجاوبة بدقة البكسل والرسوم المتحركة المخصصة إلى تكامل Firebase وخطوط CI/CD وإدارة الإطلاق على المتاجر.'
+  };
+
+  var TEXT_AR = {
+    "Mohamed Khalid":"محمد خالد", "Mohamed":"محمد", "Khalid":"خالد",
+    "Flutter Developer":"مطور Flutter",
+    "About":"نبذة عني", "Experience":"الخبرة", "Projects":"المشاريع", "Skills":"المهارات", "Contact":"تواصل",
+    "Open to new opportunities":"متاح لفرص عمل جديدة",
+    "Flutter Developer — Android & iOS":"مطور Flutter — Android و iOS",
+    "Software Engineer in mobile development using Flutter, skilled in building high-performance Android and iOS applications with Dart, Clean Architecture, RESTful API integration and Cubit/Bloc state management.":"مهندس برمجيات في تطوير تطبيقات الموبايل باستخدام Flutter، متخصص في بناء تطبيقات Android و iOS عالية الأداء باستخدام Dart وClean Architecture وتكامل RESTful APIs وإدارة الحالة بـ Cubit/Bloc.",
+    "View projects":"عرض المشاريع", "Email me":"راسلني بالبريد",
+    "Cairo, Egypt":"القاهرة، مصر", "Arabic · English":"العربية · الإنجليزية",
+    "Flutter Developer · Cairo, Egypt":"مطور Flutter · القاهرة، مصر",
+    "apps shipped":"تطبيقًا منشورًا",
+    "Projects in this portfolio":"مشروعًا في هذا البورتفوليو",
+    "Flutter roles since 2022":"أدوار Flutter منذ 2022",
+    "Cross-platform delivery":"تطوير متعدد المنصات",
+    "Multi-language localization":"دعم تعدد اللغات",
+    "Scalable, maintainable mobile apps — built to ship":"تطبيقات موبايل قابلة للتوسع وسهلة الصيانة — جاهزة للإطلاق",
+    "App types I’ve shipped":"أنواع التطبيقات التي أطلقتها",
+    "E-commerce & classifieds":"التجارة الإلكترونية والإعلانات المبوبة",
+    "B2B sourcing":"توريد B2B",
+    "Creative-services marketplace (video, advertising, voice-over, wedding photography)":"منصة خدمات إبداعية (فيديو، إعلان، تعليق صوتي، تصوير حفلات زفاف)",
+    "Rewards & loyalty":"المكافآت والولاء", "Travel booking":"حجز السفر",
+    "Beauty & personal-care booking":"حجز خدمات التجميل والعناية الشخصية",
+    "Valet parking":"خدمة صف السيارات", "Agriculture":"الزراعة",
+    "Education & online courses":"التعليم والدورات عبر الإنترنت",
+    "HR":"الموارد البشرية", "Food & cake retail":"بيع الأطعمة والكيك",
+    "Q&A community":"مجتمع الأسئلة والأجوبة", "Student transport":"نقل الطلاب",
+    "Architecture first":"المعمارية أولًا",
+    "Clean Architecture, MVVM, SOLID principles and clean code.":"Clean Architecture وMVVM ومبادئ SOLID وكود نظيف.",
+    "Pixel-perfect UI":"واجهات بدقة البكسل",
+    "Responsive layouts, custom complex animations, Material Design.":"تخطيطات متجاوبة ورسوم متحركة مخصصة معقدة وMaterial Design.",
+    "Backend & cloud":"الخلفية والسحابة",
+    "RESTful APIs, Firebase Auth, Firestore, Realtime Database and push notifications.":"RESTful APIs وFirebase Auth وFirestore وRealtime Database وإشعارات فورية.",
+    "Release-ready":"جاهز للإطلاق",
+    "CI/CD with Codemagic & GitHub Actions, App Store Connect and Google Play Console.":"CI/CD باستخدام Codemagic وGitHub Actions وApp Store Connect وGoogle Play Console.",
+    "Professional experience":"الخبرة المهنية",
+    "Flutter roles across Egypt, Jordan and the UAE — remote, hybrid and on-site.":"أدوار Flutter في مصر والأردن والإمارات — عن بُعد وهجين وحضوري.",
+    "03/2025 – Present":"03/2025 – حتى الآن",
+    "· Amman, Jordan":"· عمّان، الأردن", "· Dubai, UAE":"· دبي، الإمارات",
+    "· Mansoura, Egypt":"· المنصورة، مصر", "· Cairo, Egypt":"· القاهرة، مصر",
+    "Flutter Developer (part time)":"مطور Flutter (دوام جزئي)",
+    "Flutter Developer (Internship)":"مطور Flutter (تدريب)",
+    "· El Rehab–Fifth Settlement, Egypt":"· الرحاب – التجمع الخامس، مصر",
+    "15 apps across commerce, services & education":"15 تطبيقًا في التجارة والخدمات والتعليم",
+    "Search by name or keyword, or filter by category. Tap Android App or iOS App on a project to open its store listing.":"ابحث بالاسم أو بكلمة مفتاحية، أو صفِّ حسب الفئة. اضغط «تطبيق Android» أو «تطبيق iOS» في أي مشروع لفتح صفحته على المتجر.",
+    "No projects match that search":"لا توجد مشاريع مطابقة لهذا البحث",
+    "Try a different keyword or category.":"جرّب كلمة مفتاحية أو فئة مختلفة.",
+    "Show all projects":"عرض كل المشاريع",
+    "Technical & soft skills":"المهارات التقنية والشخصية",
+    "Architecture & State":"المعمارية وإدارة الحالة",
+    "Software architecture, fundamentals and state management.":"معمارية البرمجيات والأساسيات وإدارة الحالة.",
+    "Mobile & UI":"الموبايل وواجهة المستخدم",
+    "Frameworks, languages and interface implementation.":"أطر العمل واللغات وتنفيذ الواجهات.",
+    "Pixel-perfect Responsive UI":"واجهات متجاوبة بدقة البكسل",
+    "Custom Complex Animations":"رسوم متحركة مخصصة معقدة",
+    "Localization (en / ar)":"Localization (EN / AR)",
+    "Multithreading":"تعدد الخيوط", "Asynchronous Programming":"البرمجة غير المتزامنة",
+    "Dependency Injection":"حقن التبعيات",
+    "Backend & Data":"الخلفية والبيانات",
+    "Networking, local storage and cloud integration.":"الشبكات والتخزين المحلي والتكامل السحابي.",
+    "Error Handling":"معالجة الأخطاء",
+    "Cloud Messaging / Push Notifications":"Cloud Messaging / الإشعارات الفورية",
+    "Tooling, CI/CD & Release":"الأدوات وCI/CD والإطلاق",
+    "Version control, API tooling, pipelines and store delivery.":"التحكم في الإصدارات وأدوات API وخطوط النشر والتسليم على المتاجر.",
+    "Automated App Distribution":"التوزيع التلقائي للتطبيقات",
+    "Soft Skills":"المهارات الشخصية",
+    "How I work with teams and ship products.":"كيف أعمل مع الفرق وأطلق المنتجات.",
+    "Cross-Functional Collaboration":"التعاون مع فرق متعددة التخصصات",
+    "Technical Problem Solving & Debugging":"حل المشكلات التقنية وتصحيح الأخطاء",
+    "Performance Profiling & Optimization":"تحليل الأداء وتحسينه",
+    "Languages":"اللغات",
+    "Working languages, including in-app localization.":"لغات العمل، بما يشمل تعريب التطبيقات وتوطينها.",
+    "Arabic":"العربية", "English":"الإنجليزية",
+    "Education":"التعليم",
+    "Bachelor’s Degree in Computer Science — Information Technology":"بكالوريوس علوم الحاسوب — تكنولوجيا المعلومات",
+    "Zagazig University":"جامعة الزقازيق",
+    "Based in Cairo, Egypt":"مقيم في القاهرة، مصر",
+    "Experience with teams in Egypt, Jordan and the UAE, across remote, hybrid and on-site roles.":"خبرة مع فرق في مصر والأردن والإمارات، في أدوار عن بُعد وهجينة وحضورية.",
+    "Let’s build your next app":"لنبنِ تطبيقك القادم",
+    "I’m seeking opportunities to contribute to innovative projects and collaborate with expert teams. Reach me by email, WhatsApp, LinkedIn, or on GitHub.":"أبحث عن فرص للمساهمة في مشاريع مبتكرة والتعاون مع فرق خبيرة. تواصل معي عبر البريد الإلكتروني أو WhatsApp أو LinkedIn أو GitHub.",
+    "Send an email":"إرسال بريد إلكتروني",
+    "Mohamed Khalid · Flutter Developer · Cairo, Egypt":"محمد خالد · مطور Flutter · القاهرة، مصر"
+  };
+
+  var ATTR_AR = {
+    "Mohamed Khalid — home":"محمد خالد — الصفحة الرئيسية",
+    "Sections":"الأقسام", "Highlights":"أبرز النقاط",
+    "Search projects… e.g. rewards, HR, travel":"ابحث في المشاريع… مثال: مكافآت، موارد بشرية، سفر",
+    "Search projects":"ابحث في المشاريع",
+    "Filter projects by category":"تصفية المشاريع حسب الفئة",
+    "Copy email address":"نسخ البريد الإلكتروني",
+    "Mohamed Khalid, Flutter Developer":"محمد خالد، مطور Flutter",
+    "JoLife for Information Technology on LinkedIn":"JoLife for Information Technology على LinkedIn",
+    "IPXBit Tech Solution on LinkedIn":"IPXBit Tech Solution على LinkedIn",
+    "Asus Alhlwl on LinkedIn":"Asus Alhlwl على LinkedIn",
+    "Tqnia on LinkedIn":"Tqnia على LinkedIn"
+  };
+
+  var origText = new WeakMap(), origAttr = new WeakMap(), origHtml = new WeakMap();
+  var EN_TITLE = document.title;
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var EN_DESC = metaDesc ? metaDesc.getAttribute("content") : "";
+
+  function applyStatic(){
+    var ar = lang === "ar";
+    document.documentElement.lang = ar ? "ar" : "en";
+    document.documentElement.dir = ar ? "rtl" : "ltr";
+    document.documentElement.dataset.lang = lang;
+    document.title = ar ? "محمد خالد — مطور Flutter" : EN_TITLE;
+    if(metaDesc) metaDesc.setAttribute("content", ar
+      ? "محمد خالد — مطور Flutter في القاهرة، مصر. تطبيقات Android و iOS عالية الأداء باستخدام Dart وClean Architecture وRESTful APIs وCubit/Bloc."
+      : EN_DESC);
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
+      if(!origHtml.has(el)) origHtml.set(el, el.innerHTML);
+      el.innerHTML = ar ? (HTML_AR[el.getAttribute("data-i18n")] || origHtml.get(el)) : origHtml.get(el);
+    });
+
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if(!p || p.closest("script,style,[data-i18n],#grid,#filters,#count,#copyNote,.toggles"))
+          return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], node;
+    while((node = walker.nextNode())) nodes.push(node);
+    nodes.forEach(function(n){
+      if(!origText.has(n)) origText.set(n, n.nodeValue);
+      var orig = origText.get(n);
+      if(ar){
+        var key = orig.trim();
+        if(TEXT_AR[key]){
+          var lead = orig.match(/^\s*/)[0], tail = orig.match(/\s*$/)[0];
+          n.nodeValue = lead + TEXT_AR[key] + tail;
+        } else n.nodeValue = orig;
+      } else n.nodeValue = orig;
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[placeholder],[aria-label],[alt]"), function(el){
+      if(el.closest(".toggles")) return;
+      if(!origAttr.has(el)){
+        var rec = {};
+        ["placeholder","aria-label","alt"].forEach(function(a){
+          if(el.hasAttribute(a)) rec[a] = el.getAttribute(a);
+        });
+        origAttr.set(el, rec);
+      }
+      var rec2 = origAttr.get(el);
+      Object.keys(rec2).forEach(function(a){
+        el.setAttribute(a, ar && ATTR_AR[rec2[a]] ? ATTR_AR[rec2[a]] : rec2[a]);
+      });
+    });
+
+    var lt = document.getElementById("langToggle");
+    lt.textContent = ar ? "EN" : "عربي";
+    lt.setAttribute("aria-label", ar ? "Switch to English" : "التبديل إلى العربية");
+    updateThemeLabel();
+    var note = document.getElementById("copyNote");
+    if(note) note.textContent = "";
+  }
+
+  function updateThemeLabel(){
+    var tt = document.getElementById("themeToggle");
+    if(!tt) return;
+    tt.setAttribute("aria-label", lang === "ar"
+      ? (theme === "dark" ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن")
+      : (theme === "dark" ? "Switch to light mode" : "Switch to dark mode"));
+  }
+  function setTheme(t, persist){
+    theme = t;
+    document.documentElement.dataset.theme = t;
+    var mc = document.querySelector('meta[name="color-scheme"]');
+    if(mc) mc.setAttribute("content", t);
+    updateThemeLabel();
+    if(persist){ try{ localStorage.setItem("mk-theme", t); }catch(e){} }
+  }
+  function setLang(l, persist){
+    lang = l;
+    if(persist){ try{ localStorage.setItem("mk-lang", l); }catch(e){} }
+    applyStatic();
+    buildFilters();
+    render();
+  }
 
   var grid = document.getElementById("grid");
   var filtersEl = document.getElementById("filters");
@@ -688,48 +954,59 @@
     var q = searchEl.value.trim().toLowerCase();
     var shown = PROJECTS.filter(function(p){
       var inCat = activeCat === "All" || p.cat === activeCat;
-      var hay = (p.name + " " + (p.ar || "") + " " + p.label + " " + p.desc + " " + p.platforms.join(" ")).toLowerCase();
+      var arp = AR_PROJECTS[p.name] || {};
+      var hay = (p.name + " " + (p.ar || "") + " " + p.label + " " + p.desc + " " +
+                 (arp.label || "") + " " + (arp.desc || "") + " " + p.platforms.join(" ")).toLowerCase();
       return inCat && (!q || hay.indexOf(q) !== -1);
     });
     grid.innerHTML = shown.map(function(p){
+      var arp2 = AR_PROJECTS[p.name] || {};
       var plats = p.platforms.map(function(pl){
         var url = pl === "Android" ? p.android : p.ios;
-        var store = pl === "Android" ? "Google Play" : "the App Store";
+        var store = pl === "Android" ? "Google Play" : (lang === "ar" ? "App Store" : "the App Store");
+        var btnLabel = lang === "ar" ? "تطبيق " + pl : pl + " App";
         if(url){
+          var aria = lang === "ar" ? p.name + " على " + store : p.name + " on " + store;
           return '<a href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' +
-            esc(p.name) + ' on ' + store + '">' + phoneSvg + esc(pl) + " App" + extSvg + "</a>";
+            esc(aria) + '">' + phoneSvg + esc(btnLabel) + extSvg + "</a>";
         }
-        return "<span>" + phoneSvg + esc(pl) + " App</span>";
+        return "<span>" + phoneSvg + esc(btnLabel) + "</span>";
       }).join("");
       return '<article class="proj">' +
         '<div class="proj-top">' +
           '<span class="mono-mark" style="--c1:' + p.c1 + ';--c2:' + p.c2 + '" aria-hidden="true">' + esc(initials(p.name)) + '</span>' +
-          '<div><h3>' + esc(p.name) + '</h3>' + (p.ar ? '<div class="ar-name" lang="ar" dir="rtl">' + esc(p.ar) + '</div>' : '') + '<div class="cat">' + esc(p.label) + '</div></div>' +
+          '<div><h3>' + esc(p.name) + '</h3>' + (p.ar ? '<div class="ar-name" lang="ar" dir="rtl">' + esc(p.ar) + '</div>' : '') + '<div class="cat">' + esc(lang === "ar" && arp2.label ? arp2.label : p.label) + '</div></div>' +
         '</div>' +
-        '<p>' + esc(p.desc) + '</p>' +
+        '<p>' + esc(lang === "ar" && arp2.desc ? arp2.desc : p.desc) + '</p>' +
         '<div class="platforms">' + plats + '</div>' +
       '</article>';
     }).join("");
     emptyEl.classList.toggle("show", shown.length === 0);
-    countEl.textContent = "Showing " + shown.length + " of " + PROJECTS.length + " projects";
+    countEl.textContent = lang === "ar"
+      ? "عرض " + shown.length + " من " + PROJECTS.length + " مشروعًا"
+      : "Showing " + shown.length + " of " + PROJECTS.length + " projects";
   }
 
-  CATS.forEach(function(cat){
-    var n = cat === "All" ? PROJECTS.length : PROJECTS.filter(function(p){ return p.cat === cat; }).length;
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "filter";
-    b.textContent = CAT_LABEL[cat] + " (" + n + ")";
-    b.setAttribute("aria-pressed", cat === activeCat ? "true" : "false");
-    b.addEventListener("click", function(){
-      activeCat = cat;
-      Array.prototype.forEach.call(filtersEl.children, function(el){
-        el.setAttribute("aria-pressed", el === b ? "true" : "false");
+  function buildFilters(){
+    filtersEl.innerHTML = "";
+    CATS.forEach(function(cat){
+      var n = cat === "All" ? PROJECTS.length : PROJECTS.filter(function(p){ return p.cat === cat; }).length;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "filter";
+      b.textContent = (lang === "ar" ? CAT_LABEL_AR[cat] : CAT_LABEL[cat]) + " (" + n + ")";
+      b.setAttribute("aria-pressed", cat === activeCat ? "true" : "false");
+      b.addEventListener("click", function(){
+        activeCat = cat;
+        Array.prototype.forEach.call(filtersEl.children, function(el){
+          el.setAttribute("aria-pressed", el === b ? "true" : "false");
+        });
+        render();
       });
-      render();
+      filtersEl.appendChild(b);
     });
-    filtersEl.appendChild(b);
-  });
+  }
+  buildFilters();
 
   searchEl.addEventListener("input", render);
   document.getElementById("reset").addEventListener("click", function(){
@@ -747,8 +1024,8 @@
   var copyNote = document.getElementById("copyNote");
   copyBtn.addEventListener("click", function(){
     var email = "engmohamedkhalid4404@gmail.com";
-    function done(){ copyNote.textContent = "Email copied — paste it anywhere to reach me."; }
-    function fail(){ copyNote.textContent = "Copy didn’t work here — the email is shown above."; }
+    function done(){ copyNote.textContent = lang === "ar" ? "تم نسخ البريد الإلكتروني — الصقه في أي مكان للتواصل معي." : "Email copied — paste it anywhere to reach me."; }
+    function fail(){ copyNote.textContent = lang === "ar" ? "لم يعمل النسخ هنا — البريد الإلكتروني ظاهر بالأعلى." : "Copy didn’t work here — the email is shown above."; }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(email).then(done, fail);
     } else {
@@ -761,6 +1038,16 @@
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  document.getElementById("langToggle").addEventListener("click", function(){
+    setLang(lang === "ar" ? "en" : "ar", true);
+  });
+  document.getElementById("themeToggle").addEventListener("click", function(){
+    setTheme(theme === "dark" ? "light" : "dark", true);
+  });
+  setTheme(theme, false);
+  if(lang === "ar"){ applyStatic(); buildFilters(); render(); }
+  else { applyStatic(); }
 })();
 </script>
 </body>
